@@ -88,3 +88,10 @@ on peut fermer et reprendre plus tard.
 > entre branches. L'objectif est de maîtriser le **flux de collaboration** et les commandes.
 
 Bon apprentissage ! 🚀
+
+---
+
+## 📄 Licence
+
+Projet publié sous licence [MIT](LICENSE) — libre à toi de le réutiliser, l'adapter ou t'en
+inspirer pour ton propre atelier ou ta propre équipe.
