@@ -30,8 +30,8 @@
   <!-- mini terminal -->
   <g transform="translate(96,470)">
     <rect width="1008" height="96" rx="12" fill="#0a0e17" stroke="#1f2937" stroke-width="2"/>
-    <text x="24" y="58" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="32" fill="#e5e7eb">
-      <tspan fill="#4ade80">$</tspan> git commit -m "Ajout de ma page"  ·  git push  ·  Pull Request 🎉
+    <text x="24" y="58" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="26" fill="#e5e7eb">
+      <tspan fill="#4ade80">$</tspan> git commit -m "Ma page"  &#183;  git push  &#183;  Pull Request 🎉
     </text>
   </g>
 </svg>
