@@ -1,0 +1,5 @@
+# macOS
+.DS_Store
+
+# Outils locaux Claude Code (config de preview, non nécessaire au jeu)
+.claude/

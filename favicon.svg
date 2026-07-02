@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Apprends Git">
+  <rect width="64" height="64" rx="14" fill="#2563eb"/>
+  <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+    <line x1="23" y1="18" x2="23" y2="46"/>
+    <path d="M23 30 h9 a9 9 0 0 0 9-9"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="23" cy="18" r="6"/>
+    <circle cx="23" cy="46" r="6"/>
+    <circle cx="41" cy="19" r="6"/>
+  </g>
+</svg>
