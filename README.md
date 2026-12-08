@@ -91,6 +91,11 @@ Bon apprentissage ! 🚀
 
 ---
 
+## Dépôts
+
+Le dépôt principal est sur [Forgejo](https://git.legaragenumerique.fr/enzo/git-game). [GitHub](https://github.com/suntan6z/git-game) n'est qu'un miroir mis à jour automatiquement : ne rien modifier directement dessus.
+---
+
 ## 📄 Licence
 
 Projet publié sous licence [MIT](LICENSE) — libre à toi de le réutiliser, l'adapter ou t'en
