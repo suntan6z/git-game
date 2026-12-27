@@ -814,12 +814,28 @@ ${milieu}
     return { lines };
   }
 
+  // mêmes règles que « git check-ref-format --branch »
+  function isValidBranchName(name) {
+    if (!name || name === "@" || name.startsWith("-")) return false;
+    if (/[\x00-\x20\x7f~^:?*[\\]/.test(name)) return false;
+    if (name.includes("..") || name.includes("@{") || name.includes("//")) return false;
+    if (name.startsWith("/") || name.endsWith("/") || name.endsWith(".")) return false;
+    return name.split("/").every((part) => !part.startsWith(".") && !part.endsWith(".lock"));
+  }
+  Jeu.isValidBranchName = isValidBranchName;
+
+  function invalidBranchName(name) {
+    return { lines: [L(`fatal : « ${name} » n'est pas un nom de branche valide.`, "t-err"),
+      tip("Un nom de branche n'a ni espace ni caractères spéciaux (~ ^ : ? * [ \\ ..). Exemple : prenom/page-contact")] };
+  }
+
   /* --------------------------- git branch --------------------------- */
   function gitBranch(state, toks) {
     if (!requireRepo(state)) return notInRepo();
     const name = toks[2];
     if (name && !name.startsWith("-")) {
       // créer une branche sans changer dessus
+      if (!isValidBranchName(name)) return invalidBranchName(name);
       if (state.git.branches.includes(name)) return { lines: [L(`fatal : une branche nommée « ${name} » existe déjà.`, "t-err")] };
       state.git.branches.push(name);
       return { lines: [tip(`Branche « ${name} » créée. Pour basculer dessus : git switch ${name}  (ou crée+bascule d'un coup : git switch -c ${name})`)] };
@@ -838,6 +854,7 @@ ${milieu}
     if (!name) return { lines: [L("usage : git switch <branche>   (ou : git switch -c <nouvelle-branche>)", "t-warn")] };
 
     if (create) {
+      if (!isValidBranchName(name)) return invalidBranchName(name);
       if (state.git.branches.includes(name)) return { lines: [L(`fatal : la branche « ${name} » existe déjà.`, "t-err"),
         tip(`Elle existe déjà : bascule simplement avec « git switch ${name} » (sans -c).`)] };
       state.git.branches.push(name);
