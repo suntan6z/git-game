@@ -230,7 +230,7 @@
     save();
     $("#victory-title").textContent = "Mission principale accomplie !";
     $("#victory-text").innerHTML =
-      `Bravo <b>${G.state.perso.nom}</b> ! Ta page <code>${G.state.perso.page}</code> ` +
+      `Bravo <b>${escapeHtml(G.state.perso.nom)}</b> ! Ta page <code>${escapeHtml(G.state.perso.page)}</code> ` +
       `fait maintenant partie du <b>site web d'équipe</b>. 🎉<br>` +
       `Tu maîtrises le cycle complet : clone → branche → commit → pull → push → Pull Request.`;
     $("#victory-stats").innerHTML = statsHtml();
@@ -245,7 +245,7 @@
     $("#victory-title").textContent = "Mission accomplie !";
     const conflitOk = G.state.flags && G.state.flags.conflictPushed;
     $("#victory-text").innerHTML =
-      `Bravo <b>${G.state.perso.nom}</b> ! Ta page <code>${G.state.perso.page}</code> ` +
+      `Bravo <b>${escapeHtml(G.state.perso.nom)}</b> ! Ta page <code>${escapeHtml(G.state.perso.page)}</code> ` +
       `fait maintenant partie du <b>site web d'équipe</b>. 🎉<br>` +
       (conflitOk
         ? `Tu maîtrises tout le flux de collaboration — <b>et même la résolution d'un conflit de fusion</b> ! 💪`
@@ -404,7 +404,7 @@
     }
     const st = Jeu.computeStatus(s);
     let html = "";
-    html += row("Branche", `<span class="badge-zone zone-committed">🌿 ${st.branch}</span>`);
+    html += row("Branche", `<span class="badge-zone zone-committed">🌿 ${escapeHtml(st.branch)}</span>`);
 
     // flux working → staging → commits
     html += `<div class="repo-flow">
@@ -416,10 +416,10 @@
     </div>`;
 
     if (st.untracked.length) {
-      html += `<div>` + st.untracked.map((f) => `<span class="badge-zone zone-untracked">${f}</span>`).join("") + `</div>`;
+      html += `<div>` + st.untracked.map((f) => `<span class="badge-zone zone-untracked">${escapeHtml(f)}</span>`).join("") + `</div>`;
     }
     if (st.staged.length) {
-      html += `<div>` + st.staged.map((f) => `<span class="badge-zone zone-staged">✓ ${f}</span>`).join("") + `</div>`;
+      html += `<div>` + st.staged.map((f) => `<span class="badge-zone zone-staged">✓ ${escapeHtml(f)}</span>`).join("") + `</div>`;
     }
     if (st.behind > 0) {
       html += `<p class="repo-line"><span class="badge-zone zone-untracked">⬇ ${st.behind} à récupérer (git pull)</span></p>`;
@@ -431,7 +431,7 @@
     // journal
     html += `<div class="commit-log"><b>Historique :</b>`;
     st.commits.slice(0, 4).forEach((c) => {
-      html += `<div class="commit-item"><span class="commit-hash">${c.hash}</span> ${escapeHtml(c.msg)} <span class="commit-author">— ${escapeHtml(c.author)}</span></div>`;
+      html += `<div class="commit-item"><span class="commit-hash">${escapeHtml(c.hash)}</span> ${escapeHtml(c.msg)} <span class="commit-author">— ${escapeHtml(c.author)}</span></div>`;
     });
     html += `</div>`;
     box.innerHTML = html;
@@ -462,7 +462,7 @@
     if (!s.remote.pr) {
       content.innerHTML = `
         <div class="gh-branch-row">
-          <span>🌿 <code>${branch}</code> <span class="t-dim">poussée à l'instant</span></span>
+          <span>🌿 <code>${escapeHtml(branch)}</code> <span class="t-dim">poussée à l'instant</span></span>
         </div>
         <button id="gh-open-pr" class="btn btn-sm gh-btn-pr">Comparer &amp; ouvrir une Pull Request</button>`;
       $("#gh-open-pr").addEventListener("click", showPrForm);
